@@ -1,7 +1,7 @@
 /**
  * CareBridge Shared API Client, Session Store, and UI Helpers
  */
-const API_BASE_URL = "https://ng-cp-team-10019.onrender.com";
+const API_BASE_URL = "https://ng-cp-team-10019.onrender.com/api";
 
 async function apiRequest(endpoint, options = {}) {
   const config = {
