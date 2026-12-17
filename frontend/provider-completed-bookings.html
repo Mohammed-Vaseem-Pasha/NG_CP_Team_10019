@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Completed Bookings — CareBridge Provider</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="pg-provider-dashboard">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="provider-dashboard.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge Provider</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide" style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="provider-dashboard.html">Dashboard</a>
+        <a href="provider-completed-bookings.html" class="active">Completed Bookings</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <h1>Completed Bookings</h1>
+        <p class="muted">All completed customer service bookings and ratings.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="refreshProviderView()"><i data-lucide="refresh-cw" class="cb-lucide" style="width:14px;height:14px;"></i> Refresh</button>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+      <div id="provider-status-banner"></div>
+
+      <div id="provider-completed-bookings" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>Completed Bookings</h2>
+            <p class="muted">View details and customer ratings for your completed services.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer Name</th>
+                <th>Problem Description</th>
+                <th>Service Type</th>
+                <th>Customer Location</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="provider-completed-jobs-body">
+              <tr><td colspan="7" class="muted">Loading completed bookings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Provider Portal</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat-ui.js"></script>
+  <script src="js/dashboard-provider.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provider Dashboard — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="pg-provider-dashboard">
+
+  <!-- Provider-Only Navigation (No User Service Modules) -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="provider-dashboard.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge Provider</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide" style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="provider-dashboard.html" class="active">Dashboard</a>
+        <a href="provider-completed-bookings.html">Completed Bookings</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section id="provider-top" class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <h1>Provider Portal: <span id="prov-display-name">Provider</span></h1>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;">
+          <span id="prov-verification-badge"></span>
+          <span id="prov-rating-text" class="badge badge-info"></span>
+          <span id="prov-category-badge" class="badge badge-neutral"></span>
+        </div>
+      </div>
+
+      <!-- Availability Status Toggle -->
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="muted" style="font-weight:600;">Availability Status:</span>
+        <button id="provider-status-toggle-btn" class="btn btn-primary" type="button">
+          <span class="status-dot is-online"></span> ONLINE
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+      <div id="provider-status-banner"></div>
+
+      <!-- 1. Provider Profile Summary -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h2>1. Provider Profile</h2>
+          <span id="prov-availability-pill" class="badge badge-success"><span class="status-dot is-online"></span> ONLINE</span>
+        </div>
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div style="padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);">
+            <span class="muted" style="font-size:0.8rem;">Name</span>
+            <h3 id="card-prof-name" style="margin-top:4px;">-</h3>
+          </div>
+          <div style="padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);">
+            <span class="muted" style="font-size:0.8rem;">Service Category</span>
+            <h3 id="card-prof-category" style="margin-top:4px;">-</h3>
+          </div>
+          <div style="padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);">
+            <span class="muted" style="font-size:0.8rem;">Rating</span>
+            <h3 id="card-prof-rating" style="margin-top:4px;">-</h3>
+          </div>
+          <div style="padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);">
+            <span class="muted" style="font-size:0.8rem;">Location</span>
+            <h3 id="card-prof-location" style="margin-top:4px;">-</h3>
+          </div>
+        </div>
+
+        <details>
+          <summary style="cursor:pointer;font-weight:600;color:var(--primary);">Edit Provider Profile Details</summary>
+          <form id="provider-profile-form" style="margin-top:16px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pp-name">Name</label>
+                <input id="pp-name" class="form-control" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="pp-phone">Phone</label>
+                <input id="pp-phone" class="form-control" type="text" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pp-category">Service Category</label>
+                <input id="pp-category" class="form-control" type="text" required />
+              </div>
+              <div class="form-group">
+                <label for="pp-location">Location</label>
+                <input id="pp-location" class="form-control" type="text" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pp-experience">Experience (Years)</label>
+                <input id="pp-experience" class="form-control" type="number" min="0" />
+              </div>
+              <div class="form-group">
+                <label for="pp-charges">Base Charges (Rs.)</label>
+                <input id="pp-charges" class="form-control" type="number" min="0" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+          </form>
+        </details>
+      </div>
+
+      <!-- 2. New Booking Requests (Only active/relevant requests) -->
+      <div id="provider-new-bookings" class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2>2. New Booking Requests</h2>
+            <p class="muted">Incoming customer requests awaiting your acceptance.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="refreshProviderView()"><i data-lucide="refresh-cw" class="cb-lucide" style="width:14px;height:14px;"></i> Refresh Requests</button>
+        </div>
+        <div id="provider-active-job-inline" class="booking-cards-grid" style="display:none;margin-bottom:16px;"></div>
+        <div id="provider-requests-list" class="booking-cards-grid">
+          <p class="muted">Loading incoming service requests...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Provider Portal</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat-ui.js"></script>
+  <script src="js/dashboard-provider.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Emergency — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+
+<body class="pg-vehicle-emergency">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide"
+          style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home-services.html">Home Services</a>
+        <a href="vehicle-emergency.html" class="active">Vehicle Emergency</a>
+        <a href="community-helpers.html">Community Helpers</a>
+        <a href="travel.html">Travel</a>
+        <a href="voice-support.html">AI Voice Support</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1 style="color:#b91c1c;display:flex;align-items:center;gap:10px;"><i data-lucide="siren" class="cb-lucide"
+          style="width:26px;height:26px;"></i> Roadside &amp; Vehicle Emergency Help</h1>
+      <p class="muted">Report bike/car breakdowns, flat tyres, or battery problems for immediate nearby mechanic
+        matching.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:30px;">
+
+      <div class="card">
+        <h2 style="margin-bottom:14px;">Report Vehicle Emergency</h2>
+        <form id="vehicle-emergency-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ve-vehicle-type">Vehicle Type</label>
+              <select id="ve-vehicle-type" class="form-control" required>
+                <option value="Bike">Bike / Two-Wheeler</option>
+                <option value="Car">Car / Four-Wheeler</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ve-emergency-type">Emergency Type</label>
+              <select id="ve-emergency-type" class="form-control" required>
+                <option value="Bike breakdown">Bike breakdown</option>
+                <option value="Car breakdown">Car breakdown</option>
+                <option value="Flat tyre">Flat tyre</option>
+                <option value="Battery problem">Battery problem</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ve-location">Current Breakdown Location (Warangal)</label>
+            <input id="ve-location" type="text" class="form-control" autocomplete="off" required
+              placeholder="e.g., Kazipet, Hanamkonda, Subedari" />
+          </div>
+
+          <div class="form-group">
+            <label for="ve-description">Problem Description</label>
+            <textarea id="ve-description" rows="3" class="form-control" required
+              placeholder="e.g., Bike engine stalled suddenly and refuses to start"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-danger">Report Emergency &amp; Find Mechanics</button>
+        </form>
+      </div>
+
+      <div id="ve-mechanics-section" style="display:none;">
+        <h2 style="margin-bottom:14px;">Nearby Vehicle Mechanics</h2>
+        <div id="ve-mechanics-list" class="grid-3">
+          <p class="muted">Report a vehicle emergency above to view nearby mechanics.</p>
+        </div>
+      </div>
+
+      <!-- Ongoing Vehicle Emergency -->
+      <div id="ve-ongoing-section" class="card" style="display:none;">
+        <h2 style="margin-bottom:14px;">Ongoing Emergency</h2>
+        <div id="ve-ongoing-list" class="booking-cards-grid"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat-ui.js"></script>
+  <script src="js/vehicle-emergency.js"></script>
+<script src="js/motion.js"></script>
+</body>
+
+</html>

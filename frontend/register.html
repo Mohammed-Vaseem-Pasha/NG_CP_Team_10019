@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="pg-register">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="login.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu" style="display:none;"><i data-lucide="menu" class="cb-lucide" style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links" style="display:none;"></nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="auth-wrapper card" style="max-width:600px;">
+      <h1 style="margin-bottom:6px;">Create CareBridge Account</h1>
+      <p class="muted" style="margin-bottom:20px;">Register as a local user or a verified service provider.</p>
+
+      <form id="register-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-name">Full Name / Business Name</label>
+            <input id="reg-name" type="text" class="form-control" required placeholder="e.g., Priya Verma" />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <input id="reg-phone" type="tel" class="form-control" required placeholder="9876543210" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" type="email" class="form-control" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input id="reg-password" type="password" class="form-control" required placeholder="Minimum 6 characters" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-address">Address / Neighborhood (Warangal Only)</label>
+          <input id="reg-address" type="text" class="form-control" required placeholder="e.g., Hanamkonda, Warangal, Telangana" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="reg-lat">Latitude</label>
+            <input id="reg-lat" type="number" step="any" class="form-control" value="18.0072" />
+          </div>
+          <div class="form-group">
+            <label for="reg-lng">Longitude</label>
+            <input id="reg-lng" type="number" step="any" class="form-control" value="79.5584" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="detectBrowserLocation('reg-lat','reg-lng')">
+            <i data-lucide="locate-fixed" class="cb-lucide" style="width:15px;height:15px;"></i> Detect My GPS Coordinates
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-role">Account Role</label>
+          <select id="reg-role" class="form-control">
+            <option value="USER">User (Need Assistance / Rides)</option>
+            <option value="PROVIDER">Service Provider (Plumber, Mechanic, AC, Helper)</option>
+            <option value="DRIVER">Travel Driver (Auto, Bike Taxi, Cab)</option>
+          </select>
+        </div>
+
+        <div id="driver-extra-fields" style="display:none;padding:16px;background:var(--surface-alt);border-radius:var(--radius-sm);margin-bottom:16px;">
+          <h4 style="margin-bottom:12px;">Travel Driver Details</h4>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="reg-vehicle-type">Vehicle Type</label>
+              <select id="reg-vehicle-type" class="form-control">
+                <option value="CAB">Cab</option>
+                <option value="AUTO">Auto</option>
+                <option value="BIKE_TAXI">Bike Taxi</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="reg-vehicle-number">Vehicle Number</label>
+              <input id="reg-vehicle-number" type="text" class="form-control" placeholder="e.g., TS 03 TA 1905" />
+            </div>
+          </div>
+        </div>
+
+        <div id="provider-extra-fields" style="display:none;padding:16px;background:var(--surface-alt);border-radius:var(--radius-sm);margin-bottom:16px;">
+          <h4 style="margin-bottom:12px;">Provider Profile Details</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-provider-type">Provider Type</label>
+              <select id="reg-provider-type" class="form-control">
+                <option value="HOME_TECHNICIAN">Home Technician</option>
+                <option value="VEHICLE_MECHANIC">Vehicle Mechanic</option>
+                <option value="COMMUNITY_HELPER">Community Helper</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-service-category">Service Category</label>
+              <input id="reg-service-category" type="text" class="form-control" placeholder="e.g., Plumbing, Bike Mechanic" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="reg-experience">Experience (Years)</label>
+              <input id="reg-experience" type="number" min="0" class="form-control" value="3" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="reg-charges">Base Charges (Rs.)</label>
+              <input id="reg-charges" type="number" min="0" class="form-control" value="300" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
+
+      <p class="muted" style="margin-top:16px;text-align:center;">
+        Already registered? <a href="login.html" style="color:var(--primary);font-weight:600;">Sign in</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

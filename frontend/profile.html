@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Saved Locations — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+
+<body class="pg-profile">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide"
+          style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home-services.html">Home Services</a>
+        <a href="vehicle-emergency.html">Vehicle Emergency</a>
+        <a href="community-helpers.html">Community Helpers</a>
+        <a href="travel.html">Travel</a>
+        <a href="voice-support.html">AI Voice Support</a>
+        <a href="user-dashboard.html">Dashboard</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container"
+      style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1>Profile &amp; Saved Locations</h1>
+        <p class="muted">Manage your personal details, saved address, and location coordinates.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="user-dashboard.html" class="btn btn-outline btn-sm"><i data-lucide="arrow-left" class="cb-lucide"
+            style="width:15px;height:15px;"></i> Back to Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+
+      <!-- Profile & Location Management -->
+      <div class="card">
+        <h2 style="margin-bottom:14px;">Profile &amp; Saved Location</h2>
+        <form id="user-profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-name">Name</label>
+              <input id="prof-name" class="form-control" type="text" required />
+            </div>
+            <div class="form-group">
+              <label for="prof-phone">Phone</label>
+              <input id="prof-phone" class="form-control" type="text" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prof-address">Address</label>
+              <input id="prof-address" class="form-control" type="text" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-lat">Latitude</label>
+                <input id="prof-lat" class="form-control" type="number" step="any" />
+              </div>
+              <div class="form-group">
+                <label for="prof-lng">Longitude</label>
+                <input id="prof-lng" class="form-control" type="number" step="any" />
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Save Profile &amp; Location</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+
+</html>

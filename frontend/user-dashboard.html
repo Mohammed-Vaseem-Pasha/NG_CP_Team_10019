@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="js/auth.js"></script>
+</head>
+
+<body class="pg-user-dashboard">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide"
+          style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home-services.html">Home Services</a>
+        <a href="vehicle-emergency.html">Vehicle Emergency</a>
+        <a href="community-helpers.html">Community Helpers</a>
+        <a href="travel.html">Travel</a>
+        <a href="voice-support.html">AI Voice Support</a>
+        <a href="user-dashboard.html" class="active">Dashboard</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+
+      <!-- Booking & Activity History with Category Filters -->
+      <div class="card">
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h2>Completed Booking History</h2>
+            <p class="muted">View your completed services and rides by category or click View All Activities.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <a href="profile.html" class="btn btn-outline btn-sm"><i data-lucide="user" class="cb-lucide"
+                style="width:15px;height:15px;"></i> Profile</a>
+            <button id="view-all-activities-btn" type="button" class="btn btn-outline btn-sm"
+              onclick="setDashboardFilter('ALL')">View All Activities</button>
+          </div>
+        </div>
+
+        <div id="dashboard-filter-bar" role="tablist" aria-label="Service Categories"
+          style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--border);">
+          <button type="button" class="btn btn-accent btn-sm" data-filter="HOME_SERVICES" onclick="setDashboardFilter('HOME_SERVICES')">Home Services</button>
+          <button type="button" class="btn btn-outline btn-sm" style="opacity:0.82;" data-filter="VEHICLE_EMERGENCY" onclick="setDashboardFilter('VEHICLE_EMERGENCY')">Vehicle Emergency</button>
+          <button type="button" class="btn btn-outline btn-sm" style="opacity:0.82;" data-filter="COMMUNITY_HELPERS" onclick="setDashboardFilter('COMMUNITY_HELPERS')">Community Helper</button>
+          <button type="button" class="btn btn-outline btn-sm" style="opacity:0.82;" data-filter="TRAVEL" onclick="setDashboardFilter('TRAVEL')">Travel</button>
+          <button type="button" class="btn btn-outline btn-sm" style="opacity:0.82;" data-filter="AI_HISTORY" onclick="setDashboardFilter('AI_HISTORY')">AI Assistant</button>
+        </div>
+
+        <div id="user-activity-list" class="booking-cards-grid">
+          <p class="muted">Loading booking &amp; activity history...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat-ui.js"></script>
+  <script src="js/travel-map.js"></script>
+  <script src="js/dashboard-user.js"></script>
+<script src="js/motion.js"></script>
+</body>
+
+</html>

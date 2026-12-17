@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Services — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="pg-home-services">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide" style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home-services.html" class="active">Home Services</a>
+        <a href="vehicle-emergency.html">Vehicle Emergency</a>
+        <a href="community-helpers.html">Community Helpers</a>
+        <a href="travel.html">Travel</a>
+        <a href="voice-support.html">AI Voice Support</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Verified Home Services</h1>
+      <p class="muted">Browse Plumbing, Electrical, AC repair, Appliance repair, Cleaning &amp; Renovation specialists.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:34px;">
+
+      <!-- Service Catalog -->
+      <div>
+        <h2 style="margin-bottom:16px;">Available Home Services</h2>
+        <div id="home-services-catalog" class="grid-3">
+          <p class="muted">Loading home services...</p>
+        </div>
+      </div>
+
+      <!-- Create Service Request -->
+      <div id="hs-request-section" class="card">
+        <h2 style="margin-bottom:6px;">Create a Home Service Request</h2>
+        <p class="muted" style="margin-bottom:18px;">Submit your issue to save it to your request history and match verified technicians.</p>
+
+        <form id="home-request-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hs-service-type">Service Type</label>
+              <select id="hs-service-type" class="form-control" required>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Electrical">Electrical</option>
+                <option value="AC repair">AC repair</option>
+                <option value="Appliance repair">Appliance repair</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Renovation">Renovation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="hs-location">Service Location (Warangal)</label>
+              <input id="hs-location" type="text" class="form-control" autocomplete="off" required placeholder="e.g., Hanamkonda, Kothawada, Warangal" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="hs-description">Problem Description</label>
+            <textarea id="hs-description" rows="3" class="form-control" required
+                      placeholder="Describe the issue (e.g., Kitchen sink pipe is leaking continuously)"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create Service Request &amp; Match Technicians</button>
+        </form>
+      </div>
+
+      <!-- Matched Home Service Providers -->
+      <div id="home-matched-providers-section" style="display:none;">
+        <h2 style="margin-bottom:16px;">Nearby Verified Home Technicians</h2>
+        <div id="home-matched-providers" class="grid-3">
+          <p class="muted">Select a category above to view matching verified technicians.</p>
+        </div>
+      </div>
+
+      <!-- Ongoing Home Service Requests -->
+      <div id="home-ongoing-requests-section" class="card" style="display:none;">
+        <h2 style="margin-bottom:14px;">Ongoing Request</h2>
+        <div id="home-ongoing-requests-list" class="booking-cards-grid"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat-ui.js"></script>
+  <script src="js/home-services.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

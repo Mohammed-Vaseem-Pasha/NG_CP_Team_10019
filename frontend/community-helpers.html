@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Helpers — CareBridge</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="pg-community-helpers">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide" style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home-services.html">Home Services</a>
+        <a href="vehicle-emergency.html">Vehicle Emergency</a>
+        <a href="community-helpers.html" class="active">Community Helpers</a>
+        <a href="travel.html">Travel</a>
+        <a href="voice-support.html">AI Voice Support</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Community Helpers</h1>
+      <p class="muted">Trusted neighborhood helpers for elder assistance, grocery pickup, medicine pickup, and small household work.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:30px;">
+
+      <!-- Filter Helpers -->
+      <div class="card">
+        <form id="helper-filter-form" class="form-row" style="grid-template-columns:1fr 1fr auto;align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filter-skill">Filter by Skill</label>
+            <input id="filter-skill" class="form-control" type="text" placeholder="e.g., Elder assistance, Grocery, Medicine" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="filter-location">Filter by Warangal Area</label>
+            <input id="filter-location" class="form-control" type="text" autocomplete="off" placeholder="e.g., Hanamkonda, Kazipet" />
+          </div>
+          <button type="submit" class="btn btn-primary">Search Helpers</button>
+        </form>
+      </div>
+
+      <!-- Helpers Grid -->
+      <div id="helpers-results-section" style="display:none;">
+        <h2 style="margin-bottom:14px;">Available Community Helpers</h2>
+        <div id="helpers-grid" class="grid-3">
+          <p class="muted">Search by skill or Warangal area above to view community helpers.</p>
+        </div>
+      </div>
+
+      <!-- Ongoing Community Helper Requests -->
+      <div id="helpers-ongoing-section" class="card" style="display:none;">
+        <h2 style="margin-bottom:14px;">Ongoing Request</h2>
+        <div id="helpers-ongoing-list" class="booking-cards-grid"></div>
+      </div>
+
+      <!-- Register as Helper (Provider/Registration Context Only) -->
+      <div id="helper-register-section" class="card" style="display:none;">
+        <h2 style="margin-bottom:6px;">Register as a Community Helper</h2>
+        <p class="muted" style="margin-bottom:18px;">Offer local support in your neighborhood and earn for helpful errands.</p>
+
+        <form id="helper-register-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ch-name">Full Name</label>
+              <input id="ch-name" type="text" class="form-control" required placeholder="e.g., Ramesh Iyer" />
+            </div>
+            <div class="form-group">
+              <label for="ch-phone">Phone Number</label>
+              <input id="ch-phone" type="tel" class="form-control" required placeholder="9876501234" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ch-skills">Skills (comma separated)</label>
+              <input id="ch-skills" type="text" class="form-control" required
+                     placeholder="Elder assistance, Grocery pickup, Medicine pickup" />
+            </div>
+            <div class="form-group">
+              <label for="ch-location">Warangal Neighborhood / Area</label>
+              <input id="ch-location" type="text" class="form-control" autocomplete="off" required placeholder="e.g., Hanamkonda, Subedari, Warangal" />
+            </div>
+          </div>
+
+          <div class="form-group" style="max-width:260px;">
+            <label for="ch-charges">Charges per Visit (Rs.)</label>
+            <input id="ch-charges" type="number" min="0" class="form-control" required value="150" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Register as Helper</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chat-ui.js"></script>
+  <script src="js/community-helpers.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

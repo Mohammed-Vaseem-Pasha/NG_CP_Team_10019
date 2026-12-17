@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — CareBridge Demo View</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+<body class="pg-admin-dashboard">
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide" style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="home-services.html">Home Services</a>
+        <a href="vehicle-emergency.html">Vehicle Emergency</a>
+        <a href="community-helpers.html">Community Helpers</a>
+        <a href="voice-support.html">AI Voice Support</a>
+        <a href="admin-dashboard.html" class="active">Admin Panel</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1>CareBridge Admin &amp; Booking Flow Panel</h1>
+        <p class="muted">Live overview of users, providers, active requests, completed services, and notifications.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="loadAdminDashboard()"><i data-lucide="refresh-cw" class="cb-lucide" style="width:14px;height:14px;"></i> Refresh Metrics</button>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container" style="display:grid;gap:28px;">
+
+      <!-- KPI Cards -->
+      <div class="grid-4">
+        <div class="card kpi-card">
+          <span class="muted">Total Users</span>
+          <div id="kpi-users" class="kpi-value">0</div>
+          <span class="badge badge-info">Registered Accounts</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="muted">Total Providers</span>
+          <div id="kpi-providers" class="kpi-value">0</div>
+          <span class="badge badge-success">Verified Network</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="muted">Active Requests</span>
+          <div id="kpi-active" class="kpi-value">0</div>
+          <span class="badge badge-warning">In Pipeline</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="muted">Completed Services</span>
+          <div id="kpi-completed" class="kpi-value">0</div>
+          <span class="badge badge-success">Fulfilled</span>
+        </div>
+      </div>
+
+      <!-- Demo Architecture Flow -->
+      <div class="card">
+        <h2 style="margin-bottom:8px;">Booking Data Flow (Demo Overview)</h2>
+        <p class="muted" style="margin-bottom:14px;">Where a booking travels after the user clicks "Book Provider":</p>
+        <div class="demo-flow-bar">
+          <a href="user-dashboard.html" class="demo-flow-node">1. User Dashboard</a>
+          <span class="demo-flow-arrow">→</span>
+          <span class="demo-flow-node">2. Booking Table (`bookings`)</span>
+          <span class="demo-flow-arrow">→</span>
+          <span class="demo-flow-node">3. Notification (`booking_notifications`)</span>
+          <span class="demo-flow-arrow">→</span>
+          <a href="provider-dashboard.html" class="demo-flow-node">4. Provider Dashboard</a>
+          <span class="demo-flow-arrow">→</span>
+          <span class="demo-flow-node">5. Service Completion &amp; Rating</span>
+        </div>
+      </div>
+
+      <!-- Current Bookings -->
+      <div class="card">
+        <h2 style="margin-bottom:14px;">Current Bookings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Provider</th>
+                <th>Service Type</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Rating</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-body">
+              <tr><td colspan="8" class="muted">Loading bookings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Booking Notifications Table -->
+      <div class="card">
+        <h2 style="margin-bottom:14px;">Booking Notifications Log (`booking_notifications`)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Booking ID</th>
+                <th>Receiver Type</th>
+                <th>Message</th>
+                <th>Status</th>
+                <th>Created Time</th>
+              </tr>
+            </thead>
+            <tbody id="admin-notifications-body">
+              <tr><td colspan="6" class="muted">Loading notifications...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">CareBridge Local Assistance Platform — Admin Presentation View</div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard-admin.js"></script>
+<script src="js/motion.js"></script>
+</body>
+</html>

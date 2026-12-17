@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareBridge — AI-Powered Trusted Local Assistance</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/auth.js"></script>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">CB</span>
+        <span>CareBridge</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu"><i data-lucide="menu" class="cb-lucide"
+          style="width:20px;height:20px;"></i></button>
+      <nav id="nav-links" class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="home-services.html">Home Services</a>
+        <a href="vehicle-emergency.html">Vehicle Emergency</a>
+        <a href="community-helpers.html">Community Helpers</a>
+        <a href="travel.html">Travel</a>
+        <a href="voice-support.html">AI Voice Support</a>
+      </nav>
+      <div id="nav-actions" class="nav-actions"></div>
+    </div>
+  </header>
+
+  <section class="hero j-hero">
+    <div class="container">
+      <h1>From stuck to sorted.</h1>
+      <p>Tell CareBridge what happened or where you are going, and find verified help across Warangal.</p>
+      <div class="j-actions">
+        <a href="voice-support.html" class="btn btn-accent">Speak your problem</a>
+        <a href="vehicle-emergency.html" class="btn btn-danger">Roadside emergency</a>
+      </div>
+    </div>
+    <svg class="j-road" viewBox="0 0 1200 160" aria-hidden="true">
+      <path d="M0 110 C200 20 380 170 600 90 S1000 30 1200 100" fill="none" stroke="#102a2c" stroke-width="30"/>
+      <path class="j-dash" d="M0 110 C200 20 380 170 600 90 S1000 30 1200 100" fill="none" stroke="#ffb627" stroke-width="3"/>
+      <circle r="13" fill="#ff6b4a" stroke="#fff" stroke-width="4"><animateMotion dur="7s" repeatCount="indefinite" path="M0 110 C200 20 380 170 600 90 S1000 30 1200 100"/></circle>
+    </svg>
+  </section>
+  <div class="j-marquee" aria-hidden="true"><div><span>Plumbers</span><span>Electricians</span><span>Bike mechanics</span><span>AC repair</span><span>Elder care</span><span>Medicine pickup</span><span>Cabs and autos</span><span>Plumbers</span><span>Electricians</span><span>Bike mechanics</span><span>AC repair</span><span>Elder care</span><span>Medicine pickup</span><span>Cabs and autos</span></div></div>
+
+  <section class="container j-stack">
+    <h2>What do you need today?</h2>
+    <a href="home-services.html"><h3>Home services</h3><span>Plumbing, electrical, AC, appliances, cleaning and renovation.</span></a>
+    <a href="vehicle-emergency.html"><h3>Vehicle emergency</h3><span>Breakdowns, flat tyres and battery failures.</span></a>
+    <a href="community-helpers.html"><h3>Community helpers</h3><span>Elder care, groceries, medicine pickup and household work.</span></a>
+    <a href="travel.html"><h3>Travel</h3><span>Book a bike, auto or cab across Warangal.</span></a>
+    <a href="voice-support.html"><h3>AI voice support</h3><span>Ask in English, Hindi or Telugu.</span></a>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:center;text-align:center;">
+      <span>© 2026 CareBridge — AI-Powered Trusted Local Assistance Platform</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+<script src="js/motion.js"></script>
+</body>
+
+</html>
